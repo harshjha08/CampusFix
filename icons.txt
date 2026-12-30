@@ -1,0 +1,74 @@
+CampusFix ke icons (Font Awesome 6 Free)
+
+========== 1. LANDING PAGE ==========
+<i class="fa-solid fa-chevron-down"></i>        <!-- chevron-down: Navbar "For campuses" dropdown -->
+<i class="fa-solid fa-arrow-right"></i>         <!-- arrow-right: "Get started", "Report an issue", steps ke beech, "View All" -->
+<i class="fa-solid fa-bars"></i>                <!-- bars: Mobile hamburger menu -->
+<i class="fa-solid fa-bolt"></i>                <!-- bolt: "Smart Campus" badge -->
+<i class="fa-solid fa-paper-plane"></i>         <!-- paper-plane: "Report an issue" button -->
+<i class="fa-solid fa-play"></i>                <!-- play: "Explore dashboard" button -->
+<i class="fa-solid fa-bullhorn"></i>            <!-- bullhorn: "Report it" feature -->
+<i class="fa-regular fa-clock"></i>             <!-- clock: "Track progress" feature -->
+<i class="fa-solid fa-square-check"></i>        <!-- square-check: "Get it resolved" feature -->
+<i class="fa-solid fa-chevron-right"></i>       <!-- chevron-right: Mobile feature cards -->
+<i class="fa-brands fa-github"></i>             <!-- github: Footer -->
+<i class="fa-brands fa-linkedin"></i>           <!-- linkedin: Footer -->
+<i class="fa-brands fa-youtube"></i>            <!-- youtube: Footer -->
+<i class="fa-brands fa-x-twitter"></i>          <!-- x-twitter: Footer -->
+
+---------- Landing ka dashboard preview ----------
+<i class="fa-solid fa-house"></i>               <!-- house: Sidebar Dashboard -->
+<i class="fa-regular fa-file-lines"></i>        <!-- file-lines: Sidebar My Complaints -->
+<i class="fa-regular fa-bell"></i>              <!-- bell: Sidebar Notifications -->
+<i class="fa-solid fa-user"></i>                <!-- user: Sidebar Profile -->
+<i class="fa-solid fa-gear"></i>                <!-- gear: Sidebar Settings -->
+<i class="fa-solid fa-clipboard-list"></i>      <!-- clipboard-list: Total Issues card -->
+<i class="fa-solid fa-check"></i>               <!-- check: Resolved card -->
+<i class="fa-solid fa-chart-pie"></i>           <!-- chart-pie: Pending card -->
+<i class="fa-solid fa-location-dot"></i>        <!-- location-dot: Map pin -->
+<i class="fa-solid fa-circle-check"></i>        <!-- circle-check: Recent Issues list -->
+
+========== 2. LOGIN PAGE ==========
+<i class="fa-solid fa-house"></i>               <!-- house: "Back to Home" -->
+<i class="fa-solid fa-bolt"></i>                <!-- bolt: Report Issues -->
+<i class="fa-solid fa-chart-column"></i>        <!-- chart-column: Track Progress -->
+<i class="fa-solid fa-shield-halved"></i>       <!-- shield-halved: Get Resolved -->
+<i class="fa-solid fa-user"></i>                <!-- user: Login tab -->
+<i class="fa-solid fa-user-plus"></i>           <!-- user-plus: Sign Up tab -->
+<i class="fa-solid fa-envelope"></i>            <!-- envelope: Email input -->
+<i class="fa-solid fa-lock"></i>                <!-- lock: Password input -->
+<i class="fa-solid fa-eye-slash"></i>           <!-- eye-slash: Password show/hide -->
+<i class="fa-solid fa-right-to-bracket"></i>    <!-- right-to-bracket: Login button -->
+<i class="fa-brands fa-google"></i>             <!-- google: Google login -->
+<i class="fa-brands fa-github"></i>             <!-- github: GitHub login -->
+<i class="fa-brands fa-microsoft"></i>          <!-- microsoft: Microsoft login -->
+<i class="fa-solid fa-bars"></i>                <!-- bars: Mobile menu -->
+
+========== 3. STUDENT DASHBOARD ==========
+<i class="fa-solid fa-house"></i>               <!-- house: Dashboard / mobile Home -->
+<i class="fa-solid fa-paper-plane"></i>         <!-- paper-plane: Report an Issue -->
+<i class="fa-solid fa-file-lines"></i>          <!-- file-lines: My Complaints -->
+<i class="fa-solid fa-bell"></i>                <!-- bell: Notifications -->
+<i class="fa-solid fa-circle-user"></i>         <!-- circle-user: Sidebar Profile -->
+<i class="fa-solid fa-user"></i>                <!-- user: Mobile bottom Profile -->
+<i class="fa-solid fa-gear"></i>                <!-- gear: Settings -->
+<i class="fa-solid fa-right-from-bracket"></i>  <!-- right-from-bracket: Logout -->
+<i class="fa-solid fa-graduation-cap"></i>      <!-- graduation-cap: Sidebar "Together" card -->
+<i class="fa-solid fa-magnifying-glass"></i>    <!-- magnifying-glass: Search bar -->
+<i class="fa-solid fa-chevron-down"></i>        <!-- chevron-down: User name dropdown -->
+<i class="fa-solid fa-bars"></i>                <!-- bars: Mobile menu -->
+<i class="fa-solid fa-star"></i>                <!-- star: Banner badge -->
+<i class="fa-solid fa-circle-exclamation"></i>  <!-- circle-exclamation: Total Complaints -->
+<i class="fa-solid fa-clock"></i>               <!-- clock: Pending -->
+<i class="fa-solid fa-circle-check"></i>        <!-- circle-check: Resolved -->
+<i class="fa-solid fa-calendar-days"></i>       <!-- calendar-days: This Month -->
+<i class="fa-solid fa-arrow-up"></i>            <!-- arrow-up: +2, +1 trend -->
+<i class="fa-solid fa-arrow-right"></i>         <!-- arrow-right: Pending trend, "View All" -->
+<i class="fa-solid fa-bullhorn"></i>            <!-- bullhorn: Latest Announcements -->
+<i class="fa-solid fa-circle"></i>              <!-- circle: Announcement dots -->
+<i class="fa-solid fa-bolt"></i>                <!-- bolt: Quick Actions -->
+<i class="fa-solid fa-chevron-right"></i>       <!-- chevron-right: Quick Action buttons -->
+<i class="fa-solid fa-list-check"></i>          <!-- list-check: View My Complaints -->
+<i class="fa-solid fa-clock-rotate-left"></i>   <!-- clock-rotate-left: Recent Complaints -->
+<i class="fa-solid fa-ellipsis-vertical"></i>   <!-- ellipsis-vertical: Table row menu -->
+<i class="fa-solid fa-trophy"></i>              <!-- trophy: "Keep Going!" card -->

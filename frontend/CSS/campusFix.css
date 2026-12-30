@@ -1,0 +1,91 @@
+/* CampusFix theme (Landing, Login, Student Dashboard) */
+:root {
+  /* ===== Brand / Primary ===== */
+  --primary: #4040D6;            /* "Report an issue", "Get started" buttons */
+  --primary-strong: #3E37D4;     /* Login button, active tab, active sidebar item */
+  --primary-hover: #332DB8;      /* button hover (screenshot mein nahi, suggested) */
+  --primary-light: #5747FD;      /* "Fix" logo text, headline highlight, links */
+  --primary-soft: #E0E1FB;       /* feature icon boxes (Report / Track / Resolve) */
+  --badge-bg: #CDCBFC;           /* "Smart Campus • Better Tomorrow" pill (landing) */
+  --icon-circle: #2832B0;        /* login page ke left side wale round icons */
+
+  /* ===== Navy (dark areas) ===== */
+  --navy-nav: #0E1E51;           /* landing navbar */
+  --navy-footer: #112154;        /* landing footer, mobile footer */
+  --navy-sidebar: #001260;       /* dashboard sidebar */
+  --navy-auth: #071850;          /* login page background */
+  --navy-banner: #031663;        /* dashboard "Hello, Harsh" banner */
+
+  /* ===== Backgrounds ===== */
+  --bg-outer: #E3E5FA;           /* mockup ke bahar ka lavender bg */
+  --bg-landing: #F3F3FB;         /* landing page body */
+  --bg-hero: #E7EAFD;            /* hero section ka upper part */
+  --bg-dashboard: #EBEDFB;       /* dashboard main area */
+  --surface: #F8F9FD;            /* dashboard cards, announcements */
+  --surface-white: #FBFCFE;      /* login card, inputs */
+  --surface-muted: #ECF0FC;      /* inactive "Sign Up" tab */
+  --surface-table: #EFF1FD;      /* table header row */
+  --search-bg: #E4E6FB;          /* "Search anything..." bar */
+
+  /* ===== Text ===== */
+  --text-heading: #07123A;       /* bade headings, card titles */
+  --text-body: #2B3362;          /* paragraphs, subtitles */
+  --text-muted: #6A719C;         /* placeholders, small descriptions */
+  --text-on-dark: #FFFFFF;       /* navy background par text */
+  --text-on-dark-muted: #C9CEF0; /* navy par subtitle / tagline */
+
+  /* ===== Borders ===== */
+  --border: #DADDF2;             /* inputs, social buttons, dividers */
+  --border-primary: #4A48C8;     /* outline button ("Explore dashboard") */
+
+  /* ===== Status ===== */
+  --success: #20A585;            /* Resolved icon, "+1" trend */
+  --success-bg: #E2F5EC;         /* "Resolved" pill */
+  --stat-green-bg: #F3F9F5;      /* Resolved stat card */
+  --warning: #F59322;            /* Pending icon (landing) */
+  --warning-text: #B85A20;       /* "Pending" pill ka text */
+  --warning-bg: #FEE8B6;         /* "Pending" pill */
+  --stat-orange-bg: #FEF7F1;     /* Pending stat card */
+  --info: #5A72FA;               /* clock icon, blue dot */
+  --info-bg: #E6E8FE;            /* "In Progress", "2h ago" pills */
+  --stat-blue-bg: #EDF1FC;       /* Total Issues stat card */
+  --danger: #E53945;             /* notification count badge */
+
+  /* ===== Gradients ===== */
+  --gradient-button: linear-gradient(180deg, #4745DC 0%, #3B34CC 100%);  /* primary buttons */
+  --gradient-sidebar: linear-gradient(180deg, #01114C 0%, #001260 100%); /* sidebar */
+  --gradient-auth: linear-gradient(160deg, #06174D 0%, #071850 50%, #071544 100%); /* login bg */
+  --gradient-banner: linear-gradient(90deg, #031663 35%, rgba(3, 22, 99, 0) 75%);  /* banner image ke upar */
+  --gradient-hero: linear-gradient(180deg, #E7EAFD 0%, #F3F3FB 100%);    /* landing hero */
+
+  /* ===== Shadows (soft, bluish tint) ===== */
+  --shadow-sm: 0 2px 8px rgba(40, 50, 140, 0.08);        /* stat cards, inputs */
+  --shadow-md: 0 4px 16px rgba(40, 50, 140, 0.10);       /* announcement / table cards */
+  --shadow-lg: 0 16px 40px rgba(30, 40, 120, 0.18);      /* hero dashboard preview */
+  --shadow-auth: 0 20px 50px rgba(0, 5, 35, 0.35);       /* login card (navy bg par) */
+  --shadow-button: 0 6px 16px rgba(64, 64, 214, 0.30);   /* primary buttons */
+  --shadow-outer: 0 12px 32px rgba(70, 70, 180, 0.20);   /* bada page container */
+
+  /* ===== Radius ===== */
+  --radius-sm: 8px;              /* table header, checkbox area, small items */
+  --radius-md: 12px;             /* inputs, buttons, stat cards */
+  --radius-lg: 16px;             /* dashboard cards, banner */
+  --radius-xl: 20px;             /* login card, page container */
+  --radius-pill: 999px;          /* landing buttons, badges, search bar */
+}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --font-main: 'Inter', system-ui, sans-serif;  /* poori website */
+
+  --fs-hero: clamp(2.5rem, 5vw, 4.5rem);        /* main headline: 40–72px */
+  --fs-section: clamp(1.375rem, 2vw, 1.625rem); /* section title: 22–26px */
+  --fs-card-title: clamp(1rem, 1.8vw, 1.5rem);  /* feature titles: 16–24px */
+  --fs-lead: clamp(1rem, 1.6vw, 1.375rem);      /* hero description: 16–22px */
+  --fs-body: clamp(0.875rem, 1.3vw, 1.125rem);  /* nav, feature text: 14–18px */
+  --fs-button: clamp(1rem, 1.3vw, 1.125rem);    /* buttons: 16–18px */
+  --fs-small: clamp(0.875rem, 1.1vw, 1rem);     /* badge: 14–16px */
+
+  --lh-heading: 1.1;                            /* headings */
+  --lh-body: 1.55;                              /* paragraphs */
+}
