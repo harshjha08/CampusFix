@@ -113,3 +113,16 @@ function throwMsg(msg, msgBox) {
     signupMsgBox.innerHTML = "";
   }, 4000);
 }
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+
+        if (loginContent.style.display !== "none") {
+            validateLogin();
+        } 
+        else if (signupContent.style.display !== "none") {
+            validateSignUp();
+        }
+
+    }
+});
