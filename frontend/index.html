@@ -12,20 +12,25 @@
 </head>
 <body>
     <section id="main">
-        <nav>
+        <nav aria-label="Main navigation">
             <div class="logo">
-                <img src="Assets/logo-dark.png">
+                <img src="Assets/logo-dark.png" alt="CampusFix">
             </div>
-            <div class="nav-links">
-                <ul>
-                    <li>How it works</li>
-                    <li>Features</li>
-                    <li>For campuses <i class="fa-solid fa-chevron-down"></i></li>
-                </ul>
-            </div>
-            <div class="nav-actions">
-                <button id="nav-sign-in">Sign in</button>
-                <button class="highlighted-btn">Get started <i class="fa-solid fa-arrow-right"></i></button>
+            <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+            <div class="nav-menu" id="nav-menu">
+                <div class="nav-links">
+                    <ul>
+                        <li>How it works</li>
+                        <li>Features</li>
+                        <li>For campuses <i class="fa-solid fa-chevron-down"></i></li>
+                    </ul>
+                </div>
+                <div class="nav-actions">
+                    <button id="nav-sign-in">Sign in</button>
+                    <button class="highlighted-btn">Get started <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
             </div>
         </nav>
         <div class="hero-section">
@@ -79,10 +84,40 @@
                 </div>
             </div>
         </div>
-        <div class="footer">
-            <img src="Assets/footer-background-hd.png">
-        </div>
+        <footer class="footer">
+            <img class="footer-background" src="Assets/footer-background-hd.png" alt="">
+            <div class="footer-content">
+                <div class="footer-main">
+                    <div class="footer-copy">
+                        <p class="footer-eyebrow">CampusFix · Smart Campus, Better Tomorrow</p>
+                        <h2>Better campus life<br>starts with a fix.</h2>
+                        <p class="footer-description">Spot an issue? Report it, follow its progress, and help make your campus better for everyone.</p>
+                        <a class="footer-cta" href="campusFixLogin.html">Get started <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <a class="footer-brand" href="index.html">
+                        <img src="Assets/logo-dark.svg" alt="CampusFix">
+                    </a>
+                    <p>Smart Campus. Better Tomorrow.</p>
+                    <span>© CampusFix</span>
+                </div>
+            </div>
+        </footer>
     </section>
-    
+    <script>
+        const navToggle = document.getElementById('nav-toggle');
+        const navMenu = document.getElementById('nav-menu');
+
+        navToggle.addEventListener('click', () => {
+            const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
+            navToggle.setAttribute('aria-expanded', String(!isOpen));
+            navToggle.setAttribute('aria-label', isOpen ? 'Open menu' : 'Close menu');
+            navToggle.querySelector('i').className = isOpen
+                ? 'fa-solid fa-bars'
+                : 'fa-solid fa-xmark';
+            navMenu.classList.toggle('is-open', !isOpen);
+        });
+    </script>
 </body>
 </html>
