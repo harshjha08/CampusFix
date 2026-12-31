@@ -2,8 +2,8 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
 }
-
 html {
     height: 100%;
     overflow: hidden;
@@ -19,7 +19,17 @@ body {
     color: var(--text-heading);
     font-family: var(--font-main);
 }
-
+button,
+a,
+i,
+.form-title,
+.form-subtitle {
+    -webkit-user-select: none;
+    user-select: none;
+}
+button:active {
+    transform: scale(0.97);
+}
 #login-section {
     position: relative;
     isolation: isolate;

@@ -118,6 +118,10 @@
                 : 'fa-solid fa-xmark';
             navMenu.classList.toggle('is-open', !isOpen);
         });
+        const signInBtn = document.getElementById("nav-sign-in");
+        signInBtn.addEventListener("click", () => {
+            window.location.href = "campusFixLogin.html";
+        });
     </script>
 </body>
 </html>
