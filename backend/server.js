@@ -263,32 +263,84 @@ app.get("/admin-test", authMiddleware, authorizeRole("admin"), (req, res) => {
 // ==========================================
 
 // Create a new complaint
-app.post("/complaints", async (req, res) => {
-  try {
-    const { user_id, title, description, complaint_type, location } = req.body;
+// Create a new complaint
 
-    if (!user_id || !title || !description || !complaint_type || !location) {
-      res.status(400).send("Bad Request");
-      return;
+app.post(
+  "/complaints",
+  authMiddleware,
+  authorizeRole("student"),
+  async (req, res) => {
+    let connection;
+
+    try {
+      const { title, description, complaint_type, location } = req.body;
+
+      // Validate required fields
+      if (!title || !description || !complaint_type || !location) {
+        res.status(400).json({
+          message: "All fields are required",
+        });
+        return;
+      }
+
+      // Get logged-in user's ID from JWT
+      const user_id = req.user.user_id;
+
+      // Get database connection
+      connection = await db.getConnection();
+
+      // Start transaction
+      await connection.beginTransaction();
+
+      // Insert complaint
+      const [result] = await connection.execute(
+        `INSERT INTO complaints
+        (user_id, title, description, complaint_type, location)
+        VALUES (?, ?, ?, ?, ?)`,
+        [user_id, title, description, complaint_type, location]
+      );
+
+      const complaintId = result.insertId;
+
+      // Insert initial complaint history
+      await connection.execute(
+        `INSERT INTO complaint_history
+        (complaint_id, old_status, new_status, changed_by, remarks)
+        VALUES (?, NULL, 'Submitted', ?, ?)`,
+        [
+          complaintId,
+          user_id,
+          "Complaint submitted successfully."
+        ]
+      );
+
+      // Commit transaction
+      await connection.commit();
+
+      res.status(201).json({
+        message: "Complaint submitted successfully",
+        complaintId: complaintId,
+      });
+
+    } catch (error) {
+      console.error(error);
+
+      if (connection) {
+        await connection.rollback();
+      }
+
+      res.status(500).json({
+        message: "Internal Server Error",
+      });
+
+    } finally {
+      if (connection) {
+        connection.release();
+      }
     }
-
-    const [result] = await db.execute(
-      "INSERT INTO complaints (user_id, title, description, complaint_type, location) VALUES (?, ?, ?, ?, ?)",
-      [user_id, title, description, complaint_type, location],
-    );
-
-    res.status(201).json({
-      message: "Complaint Submitted successfully",
-      complaintId: result.insertId,
-    });
-  } catch (error) {
-    console.error(error);
-
-    res.status(500).json({
-      message: "Internal Server Error",
-    });
   }
-});
+);
+
 
 // get complaint by Id
 app.get("/complaints/:id", async (req, res) => {
