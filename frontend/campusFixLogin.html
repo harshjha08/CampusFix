@@ -1,157 +1,272 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Campus Fix | Login & Signup</title>
-    <link rel="icon" type="image/x-icon" href="../favicon.ico">
-    <link rel="stylesheet" href="Assets/fontawesome/css/all.min.css">
-    <link rel="stylesheet" href="CSS/campusFix.css">
-    <link rel="stylesheet" href="CSS/login.css">
-</head>
-<body>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico" />
+    <link rel="stylesheet" href="Assets/fontawesome/css/all.min.css" />
+    <link rel="stylesheet" href="CSS/campusFix.css" />
+    <link rel="stylesheet" href="CSS/login.css" />
+  </head>
+  <body>
     <section id="login-section">
-        <picture class="login-background">
-            <source media="(max-width: 700px)" srcset="Assets/banner-background-hd.png">
-            <img src="Assets/login-background-hd.png" alt="">
-        </picture>
-        <header class="login-topbar">
-            <a class="login-brand" href="index.html" aria-label="CampusFix home">
-                <img src="Assets/logo-dark.svg" alt="CampusFix">
-            </a>
-            <a class="back-home" href="index.html">
-                <i class="fa-solid fa-house" aria-hidden="true"></i>
-                <span>Back to Home</span>
-            </a>
-            <button class="mobile-menu" type="button" aria-label="Menu">
-                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      <picture class="login-background">
+        <source
+          media="(max-width: 700px)"
+          srcset="Assets/banner-background-hd.png"
+        />
+        <img src="Assets/login-background-hd.png" alt="" />
+      </picture>
+      <header class="login-topbar">
+        <a class="login-brand" href="index.html" aria-label="CampusFix home">
+          <img src="Assets/logo-dark.svg" alt="CampusFix" />
+        </a>
+        <a class="back-home" href="index.html">
+          <i class="fa-solid fa-house" aria-hidden="true"></i>
+          <span>Back to Home</span>
+        </a>
+        <button class="mobile-menu" type="button" aria-label="Menu">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </header>
+      <div class="login-promo">
+        <h1>Welcome to<br />Campus<span>Fix!</span></h1>
+        <p class="login-promo-subtitle">Your campus, our priority.</p>
+        <ul class="promo-features">
+          <li>
+            <span class="promo-feature-icon"
+              ><i class="fa-solid fa-bolt" aria-hidden="true"></i
+            ></span>
+            <span class="promo-feature-copy"
+              ><strong>Report Issues</strong
+              ><small>Quickly and easily</small></span
+            >
+          </li>
+          <li>
+            <span class="promo-feature-icon"
+              ><i class="fa-solid fa-chart-line" aria-hidden="true"></i
+            ></span>
+            <span class="promo-feature-copy"
+              ><strong>Track Progress</strong><small>In real time</small></span
+            >
+          </li>
+          <li>
+            <span class="promo-feature-icon"
+              ><i class="fa-solid fa-shield-halved" aria-hidden="true"></i
+            ></span>
+            <span class="promo-feature-copy"
+              ><strong>Get Resolved</strong
+              ><small>With transparency</small></span
+            >
+          </li>
+        </ul>
+        <p class="login-motto">Together for a<br />better campus</p>
+      </div>
+      <div class="Authentication-container">
+        <div class="switch-btns">
+          <button class="switch-btn active" data-tab="login">
+            <i class="fa-solid fa-user" aria-hidden="true"></i> Login
+          </button>
+          <button class="switch-btn" data-tab="register">
+            <i class="fa-solid fa-user-plus" aria-hidden="true"></i> Sign Up
+          </button>
+        </div>
+        <!-- login page -->
+        <div class="form-container" id="login-content">
+          <div class="form-head">
+            <h2 class="form-title">Welcome Back!</h2>
+            <p class="form-subtitle">Sign in to your CampusFix account</p>
+          </div>
+          <!-- Error messages -->
+          <div id="login-throw-msg"></div>
+          <div class="form-input-container">
+            <label class="input-field">
+              <i
+                class="fa-regular fa-envelope input-field-icon"
+                aria-hidden="true"
+              ></i>
+              <input
+                type="email"
+                placeholder="Email Address"
+                class="form-input"
+                id="user_email_login"
+                aria-label="Email address"
+                autocomplete="email"
+              />
+            </label>
+            <label class="input-field">
+              <i
+                class="fa-solid fa-lock input-field-icon"
+                aria-hidden="true"
+              ></i>
+              <input
+                type="password"
+                placeholder="Password"
+                class="form-input"
+                id="user_pass_login"
+                aria-label="Password"
+                autocomplete="current-password"
+              />
+              <i
+                class="fa-regular fa-eye input-field-eye"
+                aria-hidden="true"
+              ></i>
+            </label>
+            <div class="save-forget-password">
+              <label class="save-password">
+                <input type="checkbox" name="remember-me" />
+                <span>Remember me</span>
+              </label>
+              <a href="#">Forgot password?</a>
+            </div>
+            <button
+              onclick="validateLogin()"
+              class="form-submit-btn"
+              id="submit-login-btn"
+              type="submit"
+            >
+              <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
+              Login
             </button>
-        </header>
-        <div class="login-promo">
-            <h1>Welcome to<br>Campus<span>Fix!</span></h1>
-            <p class="login-promo-subtitle">Your campus, our priority.</p>
-            <ul class="promo-features">
-                <li>
-                    <span class="promo-feature-icon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
-                    <span class="promo-feature-copy"><strong>Report Issues</strong><small>Quickly and easily</small></span>
-                </li>
-                <li>
-                    <span class="promo-feature-icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span>
-                    <span class="promo-feature-copy"><strong>Track Progress</strong><small>In real time</small></span>
-                </li>
-                <li>
-                    <span class="promo-feature-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
-                    <span class="promo-feature-copy"><strong>Get Resolved</strong><small>With transparency</small></span>
-                </li>
-            </ul>
-            <p class="login-motto">Together for a<br>better campus</p>
-        </div>
-        <div class="Authentication-container">
-            <div class="switch-btns">
-                <button class="switch-btn active" data-tab="login"><i class="fa-solid fa-user" aria-hidden="true"></i> Login</button>
-                <button class="switch-btn" data-tab="register"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> Sign Up</button>
+            <div class="auth-divider"><span>or continue with</span></div>
+            <div class="authways">
+              <button class="authway authway-google" type="button">
+                <i class="fa-brands fa-google" aria-hidden="true"></i> Google
+              </button>
+              <button class="authway authway-github" type="button">
+                <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+              </button>
+              <button class="authway authway-microsoft" type="button">
+                <i class="fa-brands fa-microsoft" aria-hidden="true"></i>
+                Microsoft
+              </button>
             </div>
-            <!-- login page -->
-            <div class="form-container" id="login-content">
-                <div class="form-head">
-                    <h2 class="form-title">Welcome Back!</h2>
-                    <p class="form-subtitle">Sign in to your CampusFix account</p>
-                </div>
-                <div class="form-input-container">
-                    <label class="input-field">
-                        <i class="fa-regular fa-envelope input-field-icon" aria-hidden="true"></i>
-                        <input type="email" placeholder="Email Address" class="form-input" aria-label="Email address" autocomplete="email">
-                    </label>
-                    <label class="input-field">
-                        <i class="fa-solid fa-lock input-field-icon" aria-hidden="true"></i>
-                        <input type="password" placeholder="Password" class="form-input" aria-label="Password" autocomplete="current-password">
-                        <i class="fa-regular fa-eye input-field-eye" aria-hidden="true"></i>
-                    </label>
-                    <div class="save-forget-password">
-                        <label class="save-password">
-                            <input type="checkbox" name="remember-me">
-                            <span>Remember me</span>
-                        </label>
-                        <a href="#">Forgot password?</a>
-                    </div>
-                    <button class="form-submit-btn" id="submit-login-btn" type="submit"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> Login</button>
-                    <div class="auth-divider"><span>or continue with</span></div>
-                    <div class="authways">
-                        <button class="authway authway-google" type="button"><i class="fa-brands fa-google" aria-hidden="true"></i> Google</button>
-                        <button class="authway authway-github" type="button"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</button>
-                        <button class="authway authway-microsoft" type="button"><i class="fa-brands fa-microsoft" aria-hidden="true"></i> Microsoft</button>
-                    </div>
-                    <div id="switch-to-signup">
-                        <p>Don't have an account? <a href="#">Sign up</a></p>
-                    </div>
-                </div>
+            <div id="switch-to-signup">
+              <p>Don't have an account? <a href="#">Sign up</a></p>
             </div>
-            <!-- signup page -->
-            <div style="display: none;" class="form-container form-container-signup" id="signup-content">
-                <div class="form-head">
-                    <h2 class="form-title">Create Your Account</h2>
-                    <p class="form-subtitle">Sign up to get started</p>
-                </div>
-                <div class="form-input-container">
-                    <label class="input-field">
-                        <i class="fa-regular fa-user input-field-icon" aria-hidden="true"></i>
-                        <input type="text" placeholder="Full name" class="form-input" aria-label="Full name" autocomplete="name">
-                    </label>
-                    <label class="input-field">
-                        <i class="fa-regular fa-envelope input-field-icon" aria-hidden="true"></i>
-                        <input type="email" placeholder="Email address" class="form-input" aria-label="Email address" autocomplete="email">
-                    </label>
-                    <label class="input-field">
-                        <i class="fa-solid fa-phone input-field-icon" aria-hidden="true"></i>
-                        <input type="tel" placeholder="Mobile number" class="form-input" aria-label="Mobile number" autocomplete="tel">
-                    </label>
-                    <label class="input-field">
-                        <i class="fa-solid fa-lock input-field-icon" aria-hidden="true"></i>
-                        <input type="password" placeholder="Create a password" class="form-input" aria-label="Create a password" autocomplete="new-password">
-                    </label>
-                    <label class="input-field">
-                        <i class="fa-solid fa-lock input-field-icon" aria-hidden="true"></i>
-                        <input type="password" placeholder="Confirm password" class="form-input" aria-label="Confirm password" autocomplete="new-password">
-                    </label>
-                    <button class="form-submit-btn" id="submit-signup-btn" type="submit"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> Create Account</button>
-                    <div class="auth-divider"><span>or continue with</span></div>
-                    <div class="authways">
-                        <button class="authway authway-google" type="button"><i class="fa-brands fa-google" aria-hidden="true"></i> Google</button>
-                        <button class="authway authway-github" type="button"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</button>
-                        <button class="authway authway-microsoft" type="button"><i class="fa-brands fa-microsoft" aria-hidden="true"></i> Microsoft</button>
-                    </div>
-                    <div id="switch-to-login">
-                        <p>Already have an account? <a href="#">Log in</a></p>
-                    </div>
-                </div>
+          </div>
+        </div>
+        <!-- signup page -->
+        <div
+          style="display: none"
+          class="form-container form-container-signup"
+          id="signup-content"
+        >
+          <div class="form-head">
+            <h2 class="form-title">Create Your Account</h2>
+            <p class="form-subtitle">Sign up to get started</p>
+          </div>
+          <!-- Error messages -->
+          <div id="signup-throw-msg"></div>
+          <div class="form-input-container">
+            <label class="input-field">
+              <i
+                class="fa-regular fa-user input-field-icon"
+                aria-hidden="true"
+              ></i>
+              <input
+                type="text"
+                placeholder="Full name"
+                class="form-input"
+                aria-label="Full name"
+                autocomplete="name"
+                id="user_fullName_signup"
+              />
+            </label>
+            <label class="input-field">
+              <i
+                class="fa-regular fa-envelope input-field-icon"
+                aria-hidden="true"
+              ></i>
+              <input
+                type="email"
+                placeholder="Email address"
+                class="form-input"
+                aria-label="Email address"
+                autocomplete="email"
+                id="user_email_signup"
+              />
+            </label>
+            <label class="input-field">
+              <i
+                class="fa-solid fa-phone input-field-icon"
+                aria-hidden="true"
+              ></i>
+              <input
+                type="tel"
+                placeholder="Mobile number"
+                class="form-input"
+                aria-label="Mobile number"
+                autocomplete="tel"
+                id="user_mobile_signup"
+              />
+            </label>
+            <label class="input-field">
+              <i
+                class="fa-solid fa-lock input-field-icon"
+                aria-hidden="true"
+              ></i>
+              <input
+                type="password"
+                placeholder="Create a password"
+                class="form-input"
+                aria-label="Create a password"
+                autocomplete="new-password"
+                id="user_pass_signup"
+              />
+            </label>
+            <label class="input-field">
+              <i
+                class="fa-solid fa-lock input-field-icon"
+                aria-hidden="true"
+              ></i>
+              <input
+                type="password"
+                placeholder="Confirm password"
+                class="form-input"
+                aria-label="Confirm password"
+                autocomplete="new-password"
+                id="user_pass_signup_Confirmation"
+              />
+            </label>
+            <button onclick="validateSignUp()"
+              class="form-submit-btn"
+              id="submit-signup-btn"
+              type="submit"
+            >
+              <i class="fa-solid fa-user-plus" aria-hidden="true"></i> Create
+              Account
+            </button>
+            <div class="auth-divider"><span>or continue with</span></div>
+            <div class="authways">
+              <button class="authway authway-google" type="button">
+                <i class="fa-brands fa-google" aria-hidden="true"></i> Google
+              </button>
+              <button class="authway authway-github" type="button">
+                <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+              </button>
+              <button class="authway authway-microsoft" type="button">
+                <i class="fa-brands fa-microsoft" aria-hidden="true"></i>
+                Microsoft
+              </button>
             </div>
+            <div id="switch-to-login">
+              <p>Already have an account? <a href="#">Log in</a></p>
+            </div>
+          </div>
         </div>
-        <div class="mobile-footer">
-            <a class="mobile-footer-brand" href="index.html">
-                <img src="Assets/logo-mark.svg" alt="">
-                <span>Campus<span>Fix</span></span>
-            </a>
-            <span class="mobile-footer-tagline">Smart Campus.<br>Better Tomorrow.</span>
-        </div>
+      </div>
+      <div class="mobile-footer">
+        <a class="mobile-footer-brand" href="index.html">
+          <img src="Assets/logo-mark.svg" alt="" />
+          <span>Campus<span>Fix</span></span>
+        </a>
+        <span class="mobile-footer-tagline"
+          >Smart Campus.<br />Better Tomorrow.</span
+        >
+      </div>
     </section>
-
-<script>
-    const switchBtns = document.querySelectorAll('.switch-btn');
-    const loginContent = document.getElementById('login-content');
-    const signupContent = document.getElementById('signup-content');
-    switchBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            switchBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            if (btn.dataset.tab === 'login') {
-                loginContent.style.display = 'block';
-                signupContent.style.display = 'none';
-            } else {
-                loginContent.style.display = 'none';
-                signupContent.style.display = 'block';
-            }
-        });
-    });
-</script>
-</body>
+    <script src="JS/campusFixValidation.js"></script>
+  </body>
 </html>

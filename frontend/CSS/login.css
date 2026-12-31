@@ -194,7 +194,24 @@ body {
     border-radius: var(--radius-xl);
     box-shadow: var(--shadow-auth);
 }
-
+#login-throw-msg {
+    display: none;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: smaller;
+    color: var(--danger);
+}
+#login-throw-msg.show {
+    display: block;
+}
+#signup-throw-msg {
+    display: none;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: smaller;
+    color: var(--danger);
+}
+#signup-throw-msg.show {
+    display: block;
+}
 .switch-btns {
     width: 100%;
     display: flex;
