@@ -6,7 +6,6 @@ const port = 3000;
 
 app.use(express.json());
 
-
 // ==========================================
 // DATABASE CONNECTION
 // ==========================================
@@ -19,7 +18,6 @@ async function testConnection() {
 
 testConnection();
 
-
 // ==========================================
 // USER APIs
 // ==========================================
@@ -29,7 +27,6 @@ app.get("/users", async (req, res) => {
   const [result] = await db.execute("SELECT * FROM users");
   res.json(result);
 });
-
 
 // Create a new user
 app.post("/users", async (req, res) => {
@@ -52,7 +49,6 @@ app.post("/users", async (req, res) => {
       message: "user created succesfully",
       userId: result.insertId,
     });
-
   } catch (error) {
     console.error(error);
 
@@ -67,7 +63,6 @@ app.post("/users", async (req, res) => {
     }
   }
 });
-
 
 // Get a user by ID
 app.get("/users/:id", async (req, res) => {
@@ -87,7 +82,6 @@ app.get("/users/:id", async (req, res) => {
     }
 
     res.json(result[0]);
-
   } catch (error) {
     console.error(error);
 
@@ -96,7 +90,6 @@ app.get("/users/:id", async (req, res) => {
     });
   }
 });
-
 
 // Update a user by ID
 app.put("/users/:id", async (req, res) => {
@@ -112,7 +105,7 @@ app.put("/users/:id", async (req, res) => {
 
     const [existingUser] = await db.execute(
       "SELECT user_id FROM users WHERE user_id = ?",
-      [userId]
+      [userId],
     );
 
     if (existingUser.length === 0) {
@@ -123,13 +116,12 @@ app.put("/users/:id", async (req, res) => {
 
     await db.execute(
       "UPDATE users SET user_name = ?, email = ?, mobile = ?, role = ? WHERE user_id = ?",
-      [user_name, email, mobile, role, userId]
+      [user_name, email, mobile, role, userId],
     );
 
     res.status(200).json({
       message: "User updated successfully",
     });
-
   } catch (error) {
     console.error(error);
 
@@ -144,7 +136,6 @@ app.put("/users/:id", async (req, res) => {
     }
   }
 });
-
 
 // Delete a specific user
 app.delete("/users/:id", async (req, res) => {
@@ -171,7 +162,6 @@ app.delete("/users/:id", async (req, res) => {
     res.status(200).json({
       message: "Deleted Successfully",
     });
-
   } catch (error) {
     console.error(error);
 
@@ -180,7 +170,6 @@ app.delete("/users/:id", async (req, res) => {
     });
   }
 });
-
 
 // ==========================================
 // COMPLAINT APIs
@@ -198,76 +187,140 @@ app.post("/complaints", async (req, res) => {
 
     const [result] = await db.execute(
       "INSERT INTO complaints (user_id, title, description, complaint_type, location) VALUES (?, ?, ?, ?, ?)",
-      [user_id, title, description, complaint_type, location]
+      [user_id, title, description, complaint_type, location],
     );
 
     res.status(201).json({
       message: "Complaint Submitted successfully",
-      complaintId: result.insertId
+      complaintId: result.insertId,
     });
-
   } catch (error) {
     console.error(error);
 
     res.status(500).json({
-      message: "Internal Server Error"
+      message: "Internal Server Error",
     });
   }
 });
 
-// Get all complaints
-// app.get("/complaints", async (req,res) => {
-//   try {
-//     const [result] = await db.execute("SELECT * FROM complaints");
-//     res.json(result);
-//   } catch (error){
-//     console.error(error);
-//     res.status(500).json({
-//       message : "Internal Server Error"
-//     });
-//   }
-// });
-
 // get complaint by Id
-app.get("/complaints/:id", async(req,res) => {
+app.get("/complaints/:id", async (req, res) => {
   try {
     const complaintId = req.params.id;
-    const [result] = await db.execute("SELECT * FROM complaints WHERE complaint_id = ?", [complaintId]);
-    if(result.length == 0){
+    const [result] = await db.execute(
+      "SELECT * FROM complaints WHERE complaint_id = ?",
+      [complaintId],
+    );
+    if (result.length == 0) {
       res.status(404).json({
-        message : "Complaint not found"
+        message: "Complaint not found",
       });
       return;
     }
     res.json(result[0]);
-  }catch (error){
-    console.error(error);
-    res.status(500).json({
-      message : "Internal Server Error"
-    });
-  }
-})
-// get all complaints or  by status
-app.get("/complaints", async (req, res) => {
-  try {
-    const status  = req.query.status;
-    console.log("Requested status:", status);
-    if (status) {
-      const [result] = await db.execute(
-      "SELECT * FROM complaints WHERE status = ?",
-      [status]
-    );
-    res.json(result);
-    }else{
-      const [result] = await db.execute("SELECT * FROM complaints");
-      res.json(result);
-    }
-    
   } catch (error) {
     console.error(error);
     res.status(500).json({
-      message : "Internal Server Error"
-    })
+      message: "Internal Server Error",
+    });
+  }
+});
+// get all complaints or  by status
+app.get("/complaints", async (req, res) => {
+  try {
+    const status = req.query.status;
+    console.log("Requested status:", status);
+    if (status) {
+      const [result] = await db.execute(
+        "SELECT * FROM complaints WHERE status = ?",
+        [status],
+      );
+      res.json(result);
+    } else {
+      const [result] = await db.execute("SELECT * FROM complaints");
+      res.json(result);
+    }
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({
+      message: "Internal Server Error",
+    });
+  }
+});
+
+app.patch("/complaints/:id/withdraw", async (req, res) => {
+  try {
+    const complaintId = req.params.id;
+    const { user_id, reason } = req.body;
+    if (!user_id || !reason) {
+      res.status(400).json({ message: "user_id and reason are required" });
+      return;
+    }
+    if (!reason.trim()) {
+      res.status(400).json({ message: "Withdrawal reason is required" });
+      return;
+    }
+    const wordCount = reason.trim().split(/\s+/).length;
+    if (wordCount < 15 || wordCount > 300) {
+      res
+        .status(400)
+        .json({ message: "Reason must be between 15 and 300 words" });
+      return;
+    }
+    const [existingComplaint] = await db.execute(
+      "SELECT * FROM complaints WHERE complaint_id = ?",
+      [complaintId],
+    );
+    if (existingComplaint.length === 0) {
+      res.status(404).json({ message: "Complaint not found" });
+      return;
+    }
+    if (existingComplaint[0].user_id !== Number(user_id)) {
+      res
+        .status(403)
+        .json({ message: "You are not authorized to withdraw this complaint" });
+      return;
+    }
+    if (
+      existingComplaint[0].status !== "Submitted" &&
+      existingComplaint[0].status !== "Under Review"
+    ) {
+      res.status(400).json({ message: "Complaint cannot be withdrawn" });
+      return;
+    }
+    const connection = await db.getConnection();
+
+    try {
+      await connection.beginTransaction();
+
+      // Update complaint status
+      await connection.execute(
+        "UPDATE complaints SET status = 'Withdrawn' WHERE complaint_id = ?",
+        [complaintId],
+      );
+
+      // Insert complaint history
+      await connection.execute(
+        `INSERT INTO complaint_history
+        (complaint_id, old_status, new_status, changed_by, remarks)
+        VALUES (?, ?, 'Withdrawn', ?, ?)`,
+        [complaintId, existingComplaint[0].status, user_id, reason.trim()],
+      );
+
+      await connection.commit();
+
+      res.status(200).json({
+        message: "Complaint withdrawn successfully",
+      });
+    } catch (error) {
+      await connection.rollback();
+      throw error;
+    } finally {
+      connection.release();
+    }
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Internal Server Error" });
   }
 });
 // ==========================================
@@ -279,12 +332,10 @@ app.get("/", (req, res) => {
   res.send("Welcome to the CampusFix");
 });
 
-
 // About route
 app.get("/about", (req, res) => {
   res.send("CampusFix is a campus issue management platform");
 });
-
 
 // ==========================================
 // RUNNING SERVER
