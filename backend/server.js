@@ -1,5 +1,10 @@
 import express from "express";
 import db from "./config/db.js";
+import { hashPassword, verifyPassword } from "./utils/password.js";
+import "dotenv/config";
+import jwt from "jsonwebtoken";
+import { authMiddleware } from "./middleware/authMiddleware.js";
+import { authorizeRole } from "./middleware/authorizeRole.js";
 
 const app = express();
 const port = 3000;
@@ -31,18 +36,29 @@ app.get("/users", async (req, res) => {
 // Create a new user
 app.post("/users", async (req, res) => {
   try {
-    const { user_name, email, mobile, role, password_hash } = req.body;
+    const { user_name, email, mobile, password } = req.body;
 
-    if (!user_name || !email || !mobile || !role || !password_hash) {
+    if (
+      !user_name ||
+      !email ||
+      !mobile ||
+      typeof password !== "string" ||
+      !password
+    ) {
+      res.status(400).json({ message: "All fields are required" });
+      return;
+    }
+    if (password.length < 8) {
       res.status(400).json({
-        message: "Bad Request",
+        message: "Password must be at least 8 characters long",
       });
       return;
     }
+    const password_hash = await hashPassword(password);
 
     const [result] = await db.execute(
       "INSERT INTO users (user_name, email, mobile, role, password_hash) values (?,?,?,?,?)",
-      [user_name, email, mobile, role, password_hash],
+      [user_name, email, mobile, "student", password_hash],
     );
 
     res.status(201).json({
@@ -171,6 +187,77 @@ app.delete("/users/:id", async (req, res) => {
   }
 });
 
+// User Login
+app.post("/login", async (req, res) => {
+  try {
+    const { email, password } = req.body;
+    if (!email || typeof password !== "string" || !password) {
+      res.status(400).json({
+        message: "Email and password are required",
+      });
+      return;
+    }
+    const [result] = await db.execute(
+      "SELECT user_id, user_name, email, mobile, role, password_hash FROM users WHERE email = ?",
+      [email],
+    );
+    if (result.length === 0) {
+      res.status(401).json({
+        message: "Invalid email or password",
+      });
+      return;
+    }
+    const isPasswordValid = await verifyPassword(
+      password,
+      result[0].password_hash,
+    );
+
+    if (!isPasswordValid) {
+      res.status(401).json({
+        message: "Invalid email or password",
+      });
+      return;
+    }
+    const token = jwt.sign(
+      {
+        user_id: result[0].user_id,
+        role: result[0].role,
+      },
+      process.env.JWT_SECRET,
+      {
+        expiresIn: process.env.JWT_EXPIRES_IN,
+      },
+    );
+    res.status(200).json({
+      message: "Login successful",
+      token: token,
+      user: {
+        user_id: result[0].user_id,
+        user_name: result[0].user_name,
+        email: result[0].email,
+        mobile: result[0].mobile,
+        role: result[0].role,
+      },
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({
+      message: "Internal Server Error",
+    });
+  }
+});
+
+app.get("/protected", authMiddleware, (req, res) => {
+    res.status(200).json({
+        message: "You have accessed a protected route",
+        user: req.user
+    });
+});
+app.get("/admin-test", authMiddleware, authorizeRole("admin"), (req, res) => {
+    res.status(200).json({
+        message: "Welcome Admin! Access granted."
+    });
+});
 // ==========================================
 // COMPLAINT APIs
 // ==========================================
