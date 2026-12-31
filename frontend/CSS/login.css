@@ -1,0 +1,734 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    height: 100%;
+    overflow: hidden;
+    scroll-behavior: smooth;
+}
+
+body {
+    height: 100%;
+    min-width: 320px;
+    min-height: 100vh;
+    overflow: hidden;
+    background: var(--gradient-auth);
+    color: var(--text-heading);
+    font-family: var(--font-main);
+}
+
+#login-section {
+    position: relative;
+    isolation: isolate;
+    height: 100vh;
+    min-height: 100vh;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    overflow: hidden;
+    padding: 80px clamp(20px, 6vw, 88px) 20px;
+}
+
+.login-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.login-background img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.login-topbar {
+    position: absolute;
+    top: 28px;
+    left: clamp(20px, 4.5vw, 56px);
+    right: clamp(20px, 4.5vw, 56px);
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.login-brand {
+    display: inline-flex;
+    align-items: center;
+}
+
+.login-brand img {
+    display: block;
+    width: clamp(150px, 17vw, 190px);
+    height: auto;
+}
+
+.back-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    color: var(--text-on-dark);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 160ms ease;
+}
+
+.back-home:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.back-home i {
+    font-size: 15px;
+}
+
+.mobile-menu,
+.mobile-footer {
+    display: none;
+}
+
+.login-promo {
+    position: absolute;
+    top: 50%;
+    left: clamp(24px, 6vw, 88px);
+    z-index: 1;
+    width: min(42vw, 520px);
+    color: var(--text-on-dark);
+    text-shadow: 0 2px 14px rgba(0, 5, 35, 0.25);
+    transform: translateY(-42%);
+}
+
+.login-promo h1 {
+    max-width: 10ch;
+    font-size: clamp(38px, 4.1vw, 56px);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1.03;
+}
+
+.login-promo h1 span {
+    color: #8b84ff;
+}
+
+.login-promo-subtitle {
+    margin-top: 12px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: clamp(16px, 1.8vw, 21px);
+}
+
+.promo-features {
+    display: grid;
+    gap: 14px;
+    margin-top: 26px;
+    list-style: none;
+}
+
+.promo-features li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.promo-feature-icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #5555ee, #3735c6);
+    color: var(--text-on-dark);
+    font-size: 18px;
+}
+
+.promo-feature-copy {
+    display: grid;
+    gap: 2px;
+    font-size: 14px;
+}
+
+.promo-feature-copy strong {
+    font-weight: 700;
+}
+
+.promo-feature-copy small {
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 12px;
+}
+
+.login-motto {
+    width: fit-content;
+    margin-top: 26px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #8b84ff;
+    color: rgba(255, 255, 255, 0.94);
+    font-family: cursive;
+    font-size: clamp(20px, 2.2vw, 28px);
+    font-style: italic;
+    line-height: 1.15;
+    transform: rotate(-5deg);
+}
+
+.Authentication-container {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 500px);
+    min-width: 0;
+    max-height: calc(100vh - 100px);
+    overflow: hidden;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--surface-white);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-auth);
+}
+
+.switch-btns {
+    width: 100%;
+    display: flex;
+    gap: 4px;
+    padding: 3px;
+    background: var(--surface-muted);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.switch-btn {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text-body);
+    font: 600 var(--fs-body) var(--font-main);
+    cursor: pointer;
+    transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.switch-btn.active {
+    background: var(--gradient-button);
+    color: var(--text-on-dark);
+    box-shadow: var(--shadow-button);
+}
+
+.form-container {
+    width: 100%;
+}
+
+.form-head {
+    margin: 20px 0 18px;
+    text-align: center;
+}
+
+.form-title {
+    margin-bottom: 6px;
+    font-size: 25px;
+    line-height: 1.2;
+}
+
+.form-subtitle {
+    color: var(--text-muted);
+    font-size: var(--fs-body);
+}
+
+.form-input-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.input-field {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 48px;
+    margin-bottom: 10px;
+}
+
+.form-input {
+    width: 100%;
+    height: 100%;
+    padding: 0 44px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    outline: none;
+    background: var(--surface-white);
+    color: var(--text-heading);
+    font: 400 15px var(--font-main);
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.form-input::placeholder {
+    color: var(--text-muted);
+    opacity: 1;
+}
+
+.input-field:focus-within .form-input {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(64, 64, 214, 0.1);
+}
+
+.input-field-icon,
+.input-field-eye {
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    color: var(--text-body);
+    transform: translateY(-50%);
+}
+
+.input-field-icon {
+    left: 15px;
+}
+
+.input-field-eye {
+    right: 15px;
+    color: var(--text-muted);
+}
+
+.save-forget-password {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 3px 0 18px;
+    font-size: 13px;
+}
+
+.save-password {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-body);
+    cursor: pointer;
+}
+
+.save-password input {
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.save-forget-password a,
+#switch-to-signup a,
+#switch-to-login a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.save-forget-password a:hover,
+#switch-to-signup a:hover,
+#switch-to-login a:hover {
+    color: var(--primary-hover);
+    text-decoration: underline;
+}
+
+.form-submit-btn {
+    width: 100%;
+    min-height: 46px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 16px;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: var(--gradient-button);
+    color: var(--text-on-dark);
+    box-shadow: var(--shadow-button);
+    font: 600 var(--fs-button) var(--font-main);
+    cursor: pointer;
+    transition: filter 160ms ease, transform 160ms ease;
+}
+
+.form-submit-btn:hover {
+    filter: brightness(1.05);
+}
+
+.form-submit-btn:active {
+    transform: translateY(1px);
+}
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0 14px;
+    color: var(--text-muted);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: var(--border);
+}
+
+.authways {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.authway {
+    min-width: 0;
+    min-height: 44px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface-white);
+    color: var(--text-heading);
+    box-shadow: var(--shadow-sm);
+    font: 600 13px var(--font-main);
+    cursor: pointer;
+    transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+.authway:hover {
+    border-color: var(--primary);
+    background: var(--surface-muted);
+    transform: translateY(-1px);
+}
+
+.authway i {
+    font-size: 17px;
+}
+
+.authway-google i {
+    color: #4285f4;
+}
+
+.authway-github i {
+    color: #171923;
+}
+
+.authway-microsoft i {
+    color: #5e5e5e;
+}
+
+#switch-to-signup,
+#switch-to-login {
+    color: var(--text-body);
+    font-size: 13px;
+    text-align: center;
+}
+
+.form-container-signup .form-head {
+    margin: 16px 0 14px;
+}
+
+.form-container-signup .input-field {
+    height: 44px;
+    margin-bottom: 8px;
+}
+
+.form-container-signup .auth-divider {
+    margin: 12px 0 10px;
+}
+
+.form-container-signup .authways {
+    margin-bottom: 14px;
+}
+
+@media (max-width: 700px) {
+    #login-section {
+        justify-content: center;
+        padding: 0;
+    }
+
+    .login-background {
+        height: 300px;
+    }
+
+    .login-background img {
+        object-fit: cover;
+        object-position: 40% center;
+    }
+
+    .Authentication-container {
+        position: absolute;
+        right: 12px;
+        bottom: 64px;
+        left: 12px;
+        width: auto;
+        max-height: calc(100vh - 270px);
+        padding: 14px;
+    }
+
+    .login-topbar {
+        top: 14px;
+        left: 16px;
+        right: 16px;
+    }
+
+    .login-brand img {
+        width: clamp(130px, 38vw, 165px);
+    }
+
+    .back-home {
+        display: none;
+    }
+
+    .mobile-menu {
+        width: 38px;
+        height: 38px;
+        display: inline-grid;
+        place-items: center;
+        border: 0;
+        border-radius: 50%;
+        background: rgba(5, 18, 62, 0.35);
+        color: var(--text-on-dark);
+        font-size: 18px;
+    }
+
+    .login-promo {
+        top: 76px;
+        right: 20px;
+        left: 20px;
+        width: auto;
+        transform: none;
+    }
+
+    .login-promo h1 {
+        max-width: 100%;
+        font-size: clamp(27px, 7vw, 34px);
+        line-height: 1.02;
+    }
+
+    .login-promo-subtitle {
+        margin-top: 7px;
+        font-size: 13px;
+    }
+
+    .promo-features,
+    .login-motto {
+        display: none;
+    }
+
+    .form-container-signup .form-head {
+        margin: 10px 0 8px;
+    }
+
+    .form-container-signup .input-field {
+        height: 38px;
+        margin-bottom: 5px;
+    }
+
+    .form-container-signup .auth-divider {
+        margin: 8px 0 6px;
+    }
+
+    .form-container-signup .authways {
+        margin-bottom: 8px;
+    }
+
+    .mobile-footer {
+        position: absolute;
+        right: 12px;
+        bottom: 12px;
+        left: 12px;
+        min-height: 42px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 5px 12px;
+        border-radius: var(--radius-md);
+        background: rgba(4, 17, 58, 0.94);
+        color: var(--text-on-dark);
+    }
+
+    .mobile-footer-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: var(--text-on-dark);
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .mobile-footer-brand img {
+        width: 22px;
+        height: 22px;
+    }
+
+    .mobile-footer-brand span span {
+        color: #8b84ff;
+    }
+
+    .mobile-footer-tagline {
+        padding-left: 12px;
+        border-left: 1px solid rgba(255, 255, 255, 0.35);
+        font-size: 10px;
+        line-height: 1.25;
+        text-align: right;
+    }
+}
+
+@media (max-width: 380px) {
+    .Authentication-container {
+        padding: 18px 14px;
+    }
+
+    .authways {
+        gap: 6px;
+    }
+
+    .authway {
+        gap: 5px;
+        padding: 8px 4px;
+        font-size: 12px;
+    }
+}
+
+@media (max-height: 640px) {
+    #login-section {
+        padding-top: 64px;
+        padding-bottom: 12px;
+    }
+
+    .Authentication-container {
+        max-height: calc(100vh - 76px);
+        padding-top: 16px;
+        padding-bottom: 16px;
+    }
+
+    .form-head {
+        margin-top: 14px;
+        margin-bottom: 12px;
+    }
+}
+
+@media (max-height: 700px) {
+    .Authentication-container {
+        padding: 14px 18px;
+    }
+
+    .switch-btn {
+        min-height: 38px;
+        padding: 8px 10px;
+    }
+
+    .form-head {
+        margin: 10px 0 8px;
+    }
+
+    .form-title {
+        font-size: 22px;
+    }
+
+    .form-container-signup .input-field {
+        height: 40px;
+        margin-bottom: 5px;
+    }
+
+    .form-container-signup .form-submit-btn,
+    .form-container-signup .authway {
+        min-height: 38px;
+    }
+
+    .form-container-signup .auth-divider {
+        margin: 8px 0 6px;
+    }
+
+    .form-container-signup .authways {
+        margin-bottom: 8px;
+    }
+}
+
+@media (max-height: 600px) {
+    .Authentication-container {
+        padding: 10px 14px;
+    }
+
+    .form-head {
+        margin: 6px 0 4px;
+    }
+
+    .form-container-signup .input-field {
+        height: 34px;
+        margin-bottom: 3px;
+    }
+
+    .form-container-signup .form-submit-btn,
+    .form-container-signup .authway {
+        min-height: 34px;
+    }
+
+    .form-container-signup .auth-divider {
+        margin: 6px 0 4px;
+    }
+
+    .form-container-signup .authways {
+        margin-bottom: 6px;
+    }
+}
+
+@media (max-height: 500px) {
+    .form-container-signup .auth-divider,
+    .form-container-signup .authways {
+        display: none;
+    }
+
+    .form-container-signup .input-field {
+        height: 30px;
+        margin-bottom: 2px;
+    }
+}
+
+@media (max-width: 700px) and (max-height: 700px) {
+    .login-promo,
+    .mobile-footer {
+        display: none;
+    }
+
+    .Authentication-container {
+        top: 64px;
+        bottom: 12px;
+        max-height: calc(100vh - 76px);
+        padding: 14px;
+    }
+}
+
+@media (max-width: 700px) and (max-height: 760px) {
+    .form-container-signup .auth-divider,
+    .form-container-signup .authways {
+        display: none;
+    }
+
+    .form-container-signup .input-field {
+        height: 34px;
+        margin-bottom: 3px;
+    }
+}
