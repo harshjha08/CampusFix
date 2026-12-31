@@ -118,6 +118,31 @@ app.put("/users/:id", async (req, res) => {
     }
   }
 });
+// delete a specific user
+app.delete("/users/:id", async(req,res) => {
+  try {
+    const userId = req.params.id;
+    const [existingUser] = await db.execute(
+      "SELECT user_id, user_name, email, mobile, role FROM users WHERE user_id = ?",
+      [userId],
+    );
+    if (existingUser.length === 0) {
+      res.status(404).json({
+        message: "User not found",
+      });
+      return;
+    }
+    const [deleteResult] = await db.execute("DELETE FROM users where user_id = ?", [userId]);
+    res.status(200).json({
+      message : "Deleted Successfully"
+    });
+  }catch (error){
+    console.error(error);
+    res.status(500).json({
+      message : "Internal Server Error"
+    })
+  }
+});
 // sending data
 app.post("/complaints", (req, res) => {
   const complaintData = req.body;
