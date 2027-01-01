@@ -430,6 +430,251 @@ app.get("/complaints", authMiddleware, async (req, res) => {
 });
 
 
+// Admin reviews a complaint
+app.patch(
+  "/complaints/:id/review",
+  authMiddleware,
+  authorizeRole("admin"),
+  async (req, res) => {
+    let connection;
+    let transactionStarted = false;
+
+    try {
+      const complaintId = req.params.id;
+      const adminId = req.user.user_id;
+
+      connection = await db.getConnection();
+
+      await connection.beginTransaction();
+      transactionStarted = true;
+
+      // Lock complaint row
+      const [existingComplaint] = await connection.execute(
+        `SELECT status
+         FROM complaints
+         WHERE complaint_id = ?
+         FOR UPDATE`,
+        [complaintId],
+      );
+
+      if (existingComplaint.length === 0) {
+        await connection.rollback();
+        transactionStarted = false;
+
+        res.status(404).json({
+          message: "Complaint not found",
+        });
+        return;
+      }
+
+      const oldStatus = existingComplaint[0].status;
+
+      // Only Submitted complaints can be reviewed
+      if (oldStatus !== "Submitted") {
+        await connection.rollback();
+        transactionStarted = false;
+
+        res.status(400).json({
+          message: "Only submitted complaints can be reviewed",
+        });
+        return;
+      }
+
+      // Update complaint status
+      await connection.execute(
+        `UPDATE complaints
+         SET status = 'Under Review'
+         WHERE complaint_id = ?`,
+        [complaintId],
+      );
+
+      // Insert complaint history
+      await connection.execute(
+        `INSERT INTO complaint_history
+         (complaint_id, old_status, new_status, changed_by, remarks)
+         VALUES (?, ?, 'Under Review', ?, ?)`,
+        [
+          complaintId,
+          oldStatus,
+          adminId,
+          "Complaint reviewed by admin.",
+        ],
+      );
+
+      await connection.commit();
+      transactionStarted = false;
+
+      res.status(200).json({
+        message: "Complaint moved to Under Review successfully",
+      });
+
+    } catch (error) {
+      console.error(error);
+
+      if (connection && transactionStarted) {
+        await connection.rollback();
+      }
+
+      res.status(500).json({
+        message: "Internal Server Error",
+      });
+
+    } finally {
+      if (connection) {
+        connection.release();
+      }
+    }
+  }
+);
+
+
+app.patch(
+  "/complaints/:id/assign",
+  authMiddleware,
+  authorizeRole("admin"),
+  async (req, res) => {
+    let connection;
+    let transactionStarted = false;
+
+    try {
+      const complaintId = req.params.id;
+      const adminId = req.user.user_id;
+      const { staff_id, remarks } = req.body;
+
+      // Validate staff ID
+      if (!Number.isInteger(staff_id) || staff_id <= 0) {
+        res.status(400).json({
+          message: "Valid staff_id is required",
+        });
+        return;
+      }
+
+      // Validate optional remarks
+      if (
+        remarks !== undefined &&
+        (typeof remarks !== "string" || !remarks.trim())
+      ) {
+        res.status(400).json({
+          message: "Remarks must be a non-empty string",
+        });
+        return;
+      }
+
+      const historyRemarks = remarks
+        ? remarks.trim()
+        : "Complaint assigned to staff by admin.";
+
+      connection = await db.getConnection();
+
+      await connection.beginTransaction();
+      transactionStarted = true;
+
+      // Lock complaint row
+      const [existingComplaint] = await connection.execute(
+        `SELECT status
+         FROM complaints
+         WHERE complaint_id = ?
+         FOR UPDATE`,
+        [complaintId],
+      );
+
+      if (existingComplaint.length === 0) {
+        await connection.rollback();
+        transactionStarted = false;
+
+        res.status(404).json({
+          message: "Complaint not found",
+        });
+        return;
+      }
+
+      const oldStatus = existingComplaint[0].status;
+
+      if (oldStatus !== "Under Review") {
+        await connection.rollback();
+        transactionStarted = false;
+
+        res.status(400).json({
+          message: "Only complaints under review can be assigned",
+        });
+        return;
+      }
+
+      // Verify staff account
+      const [staffResult] = await connection.execute(
+        `SELECT user_id, availability_status
+         FROM users
+         WHERE user_id = ? AND role = 'staff'`,
+        [staff_id],
+      );
+
+      if (staffResult.length === 0) {
+        await connection.rollback();
+        transactionStarted = false;
+
+        res.status(400).json({
+          message: "Invalid staff member",
+        });
+        return;
+      }
+
+      // Staff on leave cannot receive new assignments
+      if (staffResult[0].availability_status === "On Leave") {
+        await connection.rollback();
+        transactionStarted = false;
+
+        res.status(400).json({
+          message: "Cannot assign complaint to staff who is on leave",
+        });
+        return;
+      }
+
+      // Assign complaint
+      await connection.execute(
+        `UPDATE complaints
+         SET assigned_to = ?, status = 'Assigned'
+         WHERE complaint_id = ?`,
+        [staff_id, complaintId],
+      );
+
+      // Insert complaint history
+      await connection.execute(
+        `INSERT INTO complaint_history
+         (complaint_id, old_status, new_status, changed_by, remarks)
+         VALUES (?, ?, 'Assigned', ?, ?)`,
+        [complaintId, oldStatus, adminId, historyRemarks],
+      );
+
+      await connection.commit();
+      transactionStarted = false;
+
+      res.status(200).json({
+        message: "Complaint assigned successfully",
+        complaintId: Number(complaintId),
+        assignedTo: staff_id,
+        status: "Assigned",
+      });
+
+    } catch (error) {
+      console.error(error);
+
+      if (connection && transactionStarted) {
+        await connection.rollback();
+      }
+
+      res.status(500).json({
+        message: "Internal Server Error",
+      });
+
+    } finally {
+      if (connection) {
+        connection.release();
+      }
+    }
+  }
+);
+
+
 app.patch(
   "/complaints/:id/withdraw",
   authMiddleware,
