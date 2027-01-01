@@ -429,81 +429,130 @@ app.get("/complaints", authMiddleware, async (req, res) => {
   }
 });
 
-app.patch("/complaints/:id/withdraw", async (req, res) => {
-  try {
-    const complaintId = req.params.id;
-    const { user_id, reason } = req.body;
-    if (!user_id || !reason) {
-      res.status(400).json({ message: "user_id and reason are required" });
-      return;
-    }
-    if (!reason.trim()) {
-      res.status(400).json({ message: "Withdrawal reason is required" });
-      return;
-    }
-    const wordCount = reason.trim().split(/\s+/).length;
-    if (wordCount < 15 || wordCount > 300) {
-      res
-        .status(400)
-        .json({ message: "Reason must be between 15 and 300 words" });
-      return;
-    }
-    const [existingComplaint] = await db.execute(
-      "SELECT * FROM complaints WHERE complaint_id = ?",
-      [complaintId],
-    );
-    if (existingComplaint.length === 0) {
-      res.status(404).json({ message: "Complaint not found" });
-      return;
-    }
-    if (existingComplaint[0].user_id !== Number(user_id)) {
-      res
-        .status(403)
-        .json({ message: "You are not authorized to withdraw this complaint" });
-      return;
-    }
-    if (
-      existingComplaint[0].status !== "Submitted" &&
-      existingComplaint[0].status !== "Under Review"
-    ) {
-      res.status(400).json({ message: "Complaint cannot be withdrawn" });
-      return;
-    }
-    const connection = await db.getConnection();
+
+app.patch(
+  "/complaints/:id/withdraw",
+  authMiddleware,
+  authorizeRole("student"),
+  async (req, res) => {
+    let connection;
+    let transactionStarted = false;
 
     try {
+      const complaintId = req.params.id;
+      const user_id = req.user.user_id;
+      const { reason } = req.body;
+
+      // Validate withdrawal reason
+      if (typeof reason !== "string" || !reason.trim()) {
+        res.status(400).json({
+          message: "Withdrawal reason is required",
+        });
+        return;
+      }
+
+      const wordCount = reason.trim().split(/\s+/).length;
+
+      if (wordCount < 15 || wordCount > 300) {
+        res.status(400).json({
+          message: "Reason must be between 15 and 300 words",
+        });
+        return;
+      }
+
+      connection = await db.getConnection();
+
       await connection.beginTransaction();
+      transactionStarted = true;
+
+      // Lock complaint row to prevent concurrent withdrawals
+      const [existingComplaint] = await connection.execute(
+        `SELECT user_id, status
+         FROM complaints
+         WHERE complaint_id = ?
+         FOR UPDATE`,
+        [complaintId],
+      );
+
+      if (existingComplaint.length === 0) {
+        await connection.rollback();
+        transactionStarted = false;
+
+        res.status(404).json({
+          message: "Complaint not found",
+        });
+        return;
+      }
+
+      const complaint = existingComplaint[0];
+
+      // Check complaint ownership
+      if (complaint.user_id !== user_id) {
+        await connection.rollback();
+        transactionStarted = false;
+
+        res.status(403).json({
+          message: "You are not authorized to withdraw this complaint",
+        });
+        return;
+      }
+
+      // Check whether complaint can be withdrawn
+      if (
+        complaint.status !== "Submitted" &&
+        complaint.status !== "Under Review"
+      ) {
+        await connection.rollback();
+        transactionStarted = false;
+
+        res.status(400).json({
+          message: "Complaint cannot be withdrawn",
+        });
+        return;
+      }
 
       // Update complaint status
       await connection.execute(
-        "UPDATE complaints SET status = 'Withdrawn' WHERE complaint_id = ?",
+        `UPDATE complaints
+         SET status = 'Withdrawn'
+         WHERE complaint_id = ?`,
         [complaintId],
       );
 
       // Insert complaint history
       await connection.execute(
         `INSERT INTO complaint_history
-        (complaint_id, old_status, new_status, changed_by, remarks)
-        VALUES (?, ?, 'Withdrawn', ?, ?)`,
-        [complaintId, existingComplaint[0].status, user_id, reason.trim()],
+         (complaint_id, old_status, new_status, changed_by, remarks)
+         VALUES (?, ?, 'Withdrawn', ?, ?)`,
+        [complaintId, complaint.status, user_id, reason.trim()],
       );
 
       await connection.commit();
+      transactionStarted = false;
 
       res.status(200).json({
         message: "Complaint withdrawn successfully",
       });
+
     } catch (error) {
-      await connection.rollback();
-      throw error;
+      console.error(error);
+
+      if (connection && transactionStarted) {
+        await connection.rollback();
+      }
+
+      res.status(500).json({
+        message: "Internal Server Error",
+      });
+
     } finally {
-      connection.release();
+      if (connection) {
+        connection.release();
+      }
     }
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({ message: "Internal Server Error" });
   }
-});
+);
+
 // ==========================================
 // GENERAL ROUTES
 // ==========================================
