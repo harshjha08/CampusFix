@@ -1,4 +1,5 @@
 import express from "express";
+import cors from "cors";
 import db from "./config/db.js";
 import { hashPassword, verifyPassword } from "./utils/password.js";
 import "dotenv/config";
@@ -7,11 +8,14 @@ import { authMiddleware } from "./middleware/authMiddleware.js";
 import { authorizeRole } from "./middleware/authorizeRole.js";
 
 const app = express();
-const port = 3000;
+app.use(
+  cors({
+    origin: "http://127.0.0.1:5500",
+  }),
+);
 
 app.use(express.json());
-
-
+const port = 3000;
 
 // ==========================================
 // DATABASE CONNECTION
@@ -164,8 +168,6 @@ app.get(
 
 
 // Update a user by ID
-
-// Update a user by ID
 app.put(
   "/users/:id",
   authMiddleware,
@@ -285,7 +287,11 @@ app.delete(
 );
 
 
-// User Login
+// ==========================================
+// AUTHENTICATION APIs
+// ==========================================
+
+// User login
 app.post("/login", async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -351,6 +357,8 @@ app.get("/protected", authMiddleware, (req, res) => {
     user: req.user,
   });
 });
+
+// Admin-only route used to verify role-based access.
 app.get("/admin-test", authMiddleware, authorizeRole("admin"), (req, res) => {
   res.status(200).json({
     message: "Welcome Admin! Access granted.",
@@ -361,8 +369,6 @@ app.get("/admin-test", authMiddleware, authorizeRole("admin"), (req, res) => {
 // ==========================================
 
 // Create a new complaint
-// Create a new complaint
-
 app.post(
   "/complaints",
   authMiddleware,
@@ -433,7 +439,7 @@ app.post(
   },
 );
 
-// get complaint by Id
+// Get a complaint by ID
 app.get("/complaints/:id", authMiddleware, async (req, res) => {
   try {
     const complaintId = req.params.id;
@@ -526,7 +532,11 @@ app.get("/complaints", authMiddleware, async (req, res) => {
 });
 
 
-// Admin reviews a complaint
+// ==========================================
+// ADMIN COMPLAINT WORKFLOW
+// ==========================================
+
+// Move a submitted complaint into review.
 app.patch(
   "/complaints/:id/review",
   authMiddleware,
@@ -624,6 +634,7 @@ app.patch(
 );
 
 
+// Assign a reviewed complaint to a staff member.
 app.patch(
   "/complaints/:id/assign",
   authMiddleware,
@@ -770,6 +781,10 @@ app.patch(
   }
 );
 
+
+// ==========================================
+// STAFF COMPLAINT WORKFLOW
+// ==========================================
 
 app.patch(
     "/complaints/:id/accept",
@@ -1016,6 +1031,10 @@ app.patch(
     }
 );
 
+// ==========================================
+// ADMIN RESOLUTION REVIEW
+// ==========================================
+
 app.patch(
     "/complaints/:id/approve",
     authMiddleware,
@@ -1142,6 +1161,10 @@ app.patch(
     }
 );
 
+// ==========================================
+// STUDENT COMPLAINT ACTIONS
+// ==========================================
+
 
 app.patch(
     "/complaints/:id/reopen",
@@ -1262,6 +1285,10 @@ app.patch(
     }
 );
 
+// ==========================================
+// STAFF AVAILABILITY
+// ==========================================
+
 app.patch(
     "/staff/availability",
     authMiddleware,
@@ -1309,6 +1336,10 @@ app.patch(
     }
 );
 
+
+// ==========================================
+// ADMIN DASHBOARD AND COMPLAINT HISTORY
+// ==========================================
 
 app.get(
     "/admin/dashboard",
