@@ -11,6 +11,8 @@ const port = 3000;
 
 app.use(express.json());
 
+
+
 // ==========================================
 // DATABASE CONNECTION
 // ==========================================
@@ -248,15 +250,15 @@ app.post("/login", async (req, res) => {
 });
 
 app.get("/protected", authMiddleware, (req, res) => {
-    res.status(200).json({
-        message: "You have accessed a protected route",
-        user: req.user
-    });
+  res.status(200).json({
+    message: "You have accessed a protected route",
+    user: req.user,
+  });
 });
 app.get("/admin-test", authMiddleware, authorizeRole("admin"), (req, res) => {
-    res.status(200).json({
-        message: "Welcome Admin! Access granted."
-    });
+  res.status(200).json({
+    message: "Welcome Admin! Access granted.",
+  });
 });
 // ==========================================
 // COMPLAINT APIs
@@ -297,7 +299,7 @@ app.post(
         `INSERT INTO complaints
         (user_id, title, description, complaint_type, location)
         VALUES (?, ?, ?, ?, ?)`,
-        [user_id, title, description, complaint_type, location]
+        [user_id, title, description, complaint_type, location],
       );
 
       const complaintId = result.insertId;
@@ -307,11 +309,7 @@ app.post(
         `INSERT INTO complaint_history
         (complaint_id, old_status, new_status, changed_by, remarks)
         VALUES (?, NULL, 'Submitted', ?, ?)`,
-        [
-          complaintId,
-          user_id,
-          "Complaint submitted successfully."
-        ]
+        [complaintId, user_id, "Complaint submitted successfully."],
       );
 
       // Commit transaction
@@ -321,7 +319,6 @@ app.post(
         message: "Complaint submitted successfully",
         complaintId: complaintId,
       });
-
     } catch (error) {
       console.error(error);
 
@@ -332,31 +329,59 @@ app.post(
       res.status(500).json({
         message: "Internal Server Error",
       });
-
     } finally {
       if (connection) {
         connection.release();
       }
     }
-  }
+  },
 );
 
-
 // get complaint by Id
-app.get("/complaints/:id", async (req, res) => {
+app.get("/complaints/:id", authMiddleware, async (req, res) => {
   try {
     const complaintId = req.params.id;
+    const { user_id, role } = req.user;
+
     const [result] = await db.execute(
       "SELECT * FROM complaints WHERE complaint_id = ?",
       [complaintId],
     );
-    if (result.length == 0) {
+
+    if (result.length === 0) {
       res.status(404).json({
         message: "Complaint not found",
       });
       return;
     }
-    res.json(result[0]);
+
+    const complaint = result[0];
+
+    // Student can only view their own complaints
+    if (role === "student" && complaint.user_id !== user_id) {
+      res.status(403).json({
+        message: "You can only view your own complaints",
+      });
+      return;
+    }
+
+    // Staff can only view complaints assigned to them
+    if (role === "staff" && complaint.assigned_to !== user_id) {
+      res.status(403).json({
+        message: "You can only view complaints assigned to you",
+      });
+      return;
+    }
+
+    // Only admin, student and staff are allowed
+    if (!["admin", "student", "staff"].includes(role)) {
+      res.status(403).json({
+        message: "You do not have permission to access this resource",
+      });
+      return;
+    }
+
+    res.status(200).json(complaint);
   } catch (error) {
     console.error(error);
     res.status(500).json({
@@ -364,23 +389,40 @@ app.get("/complaints/:id", async (req, res) => {
     });
   }
 });
-// get all complaints or  by status
-app.get("/complaints", async (req, res) => {
+app.get("/complaints", authMiddleware, async (req, res) => {
   try {
-    const status = req.query.status;
-    console.log("Requested status:", status);
-    if (status) {
-      const [result] = await db.execute(
-        "SELECT * FROM complaints WHERE status = ?",
-        [status],
-      );
-      res.json(result);
-    } else {
-      const [result] = await db.execute("SELECT * FROM complaints");
-      res.json(result);
+    const { user_id, role } = req.user;
+    const { status } = req.query;
+
+    let sql = "SELECT * FROM complaints";
+    let params = [];
+
+    // Role-based filtering
+    if (role === "student") {
+      sql += " WHERE user_id = ?";
+      params.push(user_id);
+    } else if (role === "staff") {
+      sql += " WHERE assigned_to = ?";
+      params.push(user_id);
+    } else if (role !== "admin") {
+      res.status(403).json({
+        message: "You do not have permission to access this resource",
+      });
+      return;
     }
+
+    // Optional status filtering
+    if (status) {
+      sql += params.length > 0 ? " AND status = ?" : " WHERE status = ?";
+      params.push(status);
+    }
+
+    const [result] = await db.execute(sql, params);
+
+    res.status(200).json(result);
   } catch (error) {
     console.error(error);
+
     res.status(500).json({
       message: "Internal Server Error",
     });
